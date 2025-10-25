@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Compression App | SRS</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+    body {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      margin: 0;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 20px; text-align: center; }
+    .container {
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 30px 40px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+    }
+    input[type="file"] { display: block; margin: 15px auto; color: white; }
+    .btn {
+      background: #00c6ff;
+      border: none;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 1rem;
+    }
+    .btn:hover { background: #0072ff; }
+    .result { margin-top: 20px; }
+    footer {
+      position: fixed;
+      bottom: 10px;
+      color: rgba(255,255,255,0.2);
+      font-size: 1.2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    footer::before {
+      content: "SRS";
+      position: fixed;
+      bottom: 30px;
+      right: 40px;
+      font-size: 60px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.05);
+      transform: rotate(-15deg);
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🖼️ Image Compression App</h1>
+    <form action="/compress" method="post" enctype="multipart/form-data">
+      <input type="file" name="image" accept="image/*" required />
+      <button class="btn" type="submit">Compress Image</button>
+    </form>
+    <div class="result">
+      {% if output_image %}
+        <p>✅ Compression Successful!</p>
+        <a href="{{ url_for('download', filename=output_image) }}" class="btn">Download</a>
+      {% endif %}
+    </div>
+  </div>
+  <footer>SRS</footer>
+</body>
+</html>
